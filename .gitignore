@@ -1,0 +1,110 @@
+# cornerflag-crm — gitignore
+# started this file at like 1am after Kwame accidentally pushed his stripe keys AGAIN
+# never again. never. again.
+
+# === dependencies ===
+node_modules/
+vendor/
+.pnp
+.pnp.js
+
+# === build output ===
+dist/
+build/
+out/
+.next/
+.nuxt/
+*.min.js
+*.min.css
+
+# === secrets & env — DO NOT COMMIT (Fatima I'm looking at you) ===
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+config/secrets.yml
+config/credentials.local.yml
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# === the treasurer's xls problem ===
+# Bernard exports EVERYTHING as .xls and then "for backup" puts them in the repo
+# Bernard please use the export API it exists for a reason — CR-2291
+exports/*.xls
+exports/*.xlsx
+exports/*.csv
+treasurer/
+legacy_exports/
+matchday_hawkers_*.xls
+hawker_fees_backup*.xlsx
+# ok fine, one exception because the bank mandate template is actually useful
+!treasurer/mandate_template_READONLY.xls
+
+# === local dev overrides ===
+*.local
+*.local.json
+local.config.js
+local_settings.py
+override.*
+
+# === editors ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.directory
+
+# === logs — никогда не коммить логи, сколько раз можно говорить ===
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# === test / coverage ===
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+playwright-report/
+
+# === python stuff (matchday scripts) ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+.venv/
+venv/
+env/
+
+# === docker local overrides ===
+docker-compose.override.yml
+.docker/
+
+# === OS junk ===
+.DS_Store
+ehthumbs.db
+Desktop.ini
+
+# === misc stuff I keep finding in PRs ===
+# TODO: add pre-commit hook so people stop committing these — ask Dmitri
+*.bak
+*.tmp
+*.orig
+scratch/
+playground/
+test_real_data/
+DELETEME*
+*_OLD.*
+*_BACKUP.*
